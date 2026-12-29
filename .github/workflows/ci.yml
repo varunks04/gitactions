@@ -28,7 +28,7 @@ jobs:
           docker push ${{ secrets.DOCKER_USERNAME }}/mywebsite:latest
 
       - name: Run Docker Container
-        run: docker run -d --name mywebsite1 -p 8080:80 heyyks/mywebsite:latest
+        run: docker run -d --name mywebsite1 -p 8080:80 ${{ secrets.DOCKER_USERNAME }}/mywebsite:latest
 
       - name: Test Website
         run: |
