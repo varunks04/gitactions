@@ -1,0 +1,33 @@
+name: Hello World CI Pipeline
+
+on:
+  push:
+    branches:
+      - master
+
+  workflow_dispatch:
+
+jobs:
+  hello-world:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print Hello World
+        run: echo "Hello World! Welcome to GitHub Actions"
+
+      - name: Display Current Date
+        run: date
+
+      - name: Display Runner Information
+        run: |
+          echo "Operating System:"
+          uname -a
+
+      - name: Run Simple Test
+        run: |
+          echo "Running test..."
+          test 5 -eq 5
+          echo "Test Passed Successfully!"
+
+      - name: Pipeline Completed
+        run: echo "CI Pipeline Executed Successfully!"
